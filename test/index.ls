@@ -36,6 +36,17 @@ mctest.suite do
     * name: "unit:none", data: \lv1, config: {unit: {position: \none}}
     * name: "legend:bottom", data: \lv1, config: {legend: {position: \bottom}}
     * name: "font", data: \lv1, config: {font: {size: \14px}}
+    # 色盤的 tag 指定分類的顏色 ( 照分類名稱, 不是內部 id ), 區塊與圖例都是
+    * name: "palette:tag", data: \lv1
+      config: palette: colors: [{value: \#111111, tag: <[A2]>}, \#e15c64, \#f7b26a, \#a0d7d2, \#8db1da]
+      steps:
+        * (c, ctx) -> ctx.wait 450
+        * (c, ctx) ->
+            dark = -> it in <[#111111 rgb(17,17,17)]> or "#it".replace(/\s/g, '') == 'rgb(17,17,17)'
+            rs = Array.from(ctx.root.querySelectorAll 'rect.data').filter -> ((it.__data__.data.catobj or []).0 or {}).name == \A2
+            if !rs.length => throw new Error("no block of A2")
+            if !rs.every(-> dark it.getAttribute(\fill)) => throw new Error("A2 blocks: #{rs.map(-> it.getAttribute \fill).join ', '}, 應為 #111111")
+            if (c.legend._data.find(-> it.text == \A2) or {}).key? and !dark(c.tint.get \A2) => throw new Error("legend A2: #{c.tint.get \A2}")
     * name: "small", data: \lv2, size: [300, 200]
     * name: "legend:pick", data: \lv1
       steps: (c) -> pick(c.legend._data.slice(0, 2).map -> it.key) c

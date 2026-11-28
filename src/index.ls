@@ -70,7 +70,8 @@ mod = ({root, context, t}) ->
       layout: @layout
       name: \legend
       root: @root
-      shape: (d) -> @setAttribute \fill, tint.get d.key
+      # 顏色照分類名稱取 ( 色盤的 tag 才對得上 ), 圖例的選取照 id
+      shape: (d) -> @setAttribute \fill, tint.get d.text
       direction: if @cfg.{}legend.position == \bottom => \horizontal else \vertical
       cfg: selectable: true
     @legend.on \select, ~> @bind!; @resize!; @render!
@@ -187,7 +188,7 @@ mod = ({root, context, t}) ->
     get-fill = ~>
       #v = (((it.value - @extent.0) / (@extent.1 - @extent.0) ) - 0.5)
       ret = if it.data.color? => [it.data.color]
-      else [(it.data.catobj[@cat.cur-depth] or {}).id, 0]
+      else [(it.data.catobj[@cat.cur-depth] or {}).name, 0]
       # enable color variant
       # else [(it.data.catobj[0] or {}).id, (it.data.catobj[@cat.cur-depth + 1] or {}).variant]
       ret
