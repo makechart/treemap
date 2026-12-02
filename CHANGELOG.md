@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.7
+
+ - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
+
+
 ## v0.0.6
 
  - color blocks and legend by category name instead of the internal id, so a palette `tag` pins a category to its color

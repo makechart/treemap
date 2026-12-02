@@ -2,7 +2,7 @@ module.exports =
   pkg:
     name: '@makechart/treemap', version: '0.0.2'
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
-    extend: {name: "@makechart/base", path: "lite/index.html"}
+    extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     # stratify / treemap 用 d3-hierarchy ( 不需要 d3 core )
     dependencies: [
     * name: \d3-hierarchy, version: "3.1.2", path: "dist/d3-hierarchy.min.js", async: false
