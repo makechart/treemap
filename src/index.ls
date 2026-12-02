@@ -144,6 +144,10 @@ mod = ({root, context, t}) ->
     nodes-for-legend = @cat.nodes
       .filter ~> it.parent == @cat.active and it.name
       .map -> key: it.id, text: it.name
+    # 配色依資料順序 ( 第一次出現的順序 ) 先分好, 圖例 ( 依名稱排序 ) 才不會先拿色: 不然換 palette 時 tint.set 會 reset,
+    # 顏色就跟著畫了幾次而變, 只畫一次的分享頁與重畫多次的編輯器不一樣
+    if @cfg.palette => @tint.set @cfg.palette
+    nodes-for-legend.map ~> @tint.get it.text
     nodes-for-legend.sort (a,b) ->
       if a.text < b.text => -1 else if a.text > b.text => 1 else 0
     @legend.data nodes-for-legend
