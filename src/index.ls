@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: '@makechart/treemap', version: '0.0.2'
+    name: '@makechart/treemap', version: '0.0.9'
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     # stratify / treemap 用 d3-hierarchy ( 不需要 d3 core )
@@ -30,6 +30,22 @@ mod = ({root, context, t}) ->
       name: {key: \name}
       category: [{key: \cat1}, {key: \cat2}, {key: \cat3}]
       #category: {key: \cat1}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    * id: \bottom, name: {en: "Legend below", "zh-TW": "圖例在下"}
+      config: legend: {position: \bottom, actions: false}
+    # 大字: 區塊裡的名稱與數值放大, 單位直接接在數值後面, 圖例移到下方讓出寬度
+    * id: \large, name: {en: "Large text", "zh-TW": "大字"}
+      config:
+        font: {size: \1.15em}
+        unit: {position: \inner}
+        legend: {position: \bottom, actions: false}
+    # 極簡: 不要圖例與單位, 只留色塊與文字
+    * id: \minimal, name: {en: "Minimal", "zh-TW": "極簡"}
+      config:
+        legend: {enabled: false}
+        unit: {position: \none}
   config: chart.utils.config.from({
     preset: \default
     legend: \legend

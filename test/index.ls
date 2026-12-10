@@ -72,3 +72,14 @@ mctest.suite do
         for i from 1 to 4
           c.anim.step 70
           ctx.capture "t#{i * 70}"
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+mctest.suite do
+  size: [560, 400]
+  data: {lv2: mk(30, 2)}
+  cases: <[default bottom large minimal]>.map (id) ->
+    name: "style-#id", data: \lv2, steps: [style(id)]

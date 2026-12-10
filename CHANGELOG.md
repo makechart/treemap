@@ -1,5 +1,9 @@
 # Change Logs
 
+## v0.0.9
+
+ - add style presets ( `mod.styles` ): `default`, `bottom` ( legend below ), `large` ( large text ), `minimal`
+
 ## v0.0.8
 
  - fix bug: colors depended on how many times the chart was drawn ( the legend, in a different order than the marks, took colors first, and setting the palette reset that only on the first draw ), so the editor and the shared page could color categories differently. colors are now assigned in data order ( first appearance gets the first color ). snapshots updated
